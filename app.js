@@ -1179,12 +1179,12 @@ render();
       :"Sin registros";
 
     const goal=Math.max(1,Number(localStorage.getItem(GOAL_KEY)||400));
-    const pct=Math.min(100,total/goal*100);
+    const pct=total/goal*100;
     const remaining=Math.max(0,goal-total);
     $v27("dashboardV27GoalLabel").textContent=`${goal} paquetes`;
     $v27("dashboardV27GoalCurrent").textContent=`${total} / ${goal}`;
     $v27("dashboardV27GoalPct").textContent=`${pct.toFixed(1).replace(".0","")}%`;
-    $v27("dashboardV27GoalFill").style.width=pct+"%";
+    $v27("dashboardV27GoalFill").style.width=Math.min(100,pct)+"%";
     $v27("dashboardV27GoalMsg").textContent=
       remaining?`Te faltan ${remaining} paquetes para alcanzar tu meta.`:"🔥 ¡Meta semanal alcanzada!";
 
@@ -1195,8 +1195,17 @@ render();
     const weeklyTotals={};
     allEntries.forEach(([key,value])=>{
       const d=parseKey(key), qty=Number(value)||0;
-      let dayRate=Number(db.rate)||0;
-      for(const r of rateHistory){if(r&&String(r.date)<=key)dayRate=Number(r.rate)||dayRate;}
+      let dayRate=Number(db.rate);
+      if(!Number.isFinite(dayRate)) dayRate=0;
+      let latestRateDate="";
+      for(const r of rateHistory){
+        const rd=String(r&&r.date||"");
+        const rr=Number(r&&r.rate);
+        if(rd<=key && rd>=latestRateDate && Number.isFinite(rr)){
+          latestRateDate=rd;
+          dayRate=rr;
+        }
+      }
       allMoney+=qty*dayRate;
       const ws=new Date(d); ws.setHours(0,0,0,0); ws.setDate(ws.getDate()-((ws.getDay()+6)%7));
       const wk=keyOf(ws); weeklyTotals[wk]=(weeklyTotals[wk]||0)+qty;
@@ -1205,7 +1214,16 @@ render();
     Object.entries(weeklyTotals).forEach(([wk,q])=>{if(q>bestWeekTotal){bestWeekTotal=q;bestWeekKey=wk;}});
     const fmtWeek=wk=>{const d=parseKey(wk);if(!d)return "—";const e=new Date(d);e.setDate(e.getDate()+6);return `${d.getDate()}–${e.getDate()} ${e.toLocaleDateString("es-MX",{month:"short"})}`;};
     $v27("dashboardV31AllPackages").textContent=String(allPackages);
-    allMoney+=services.reduce((sum,x)=>sum+Number(x.amount||0),0);
+    // Dashboard controller is isolated from the main app IIFE, so read
+    // services from their persisted store instead of referencing its private
+    // `services` variable (which caused a ReferenceError and stopped all
+    // subsequent dashboard metrics from rendering).
+    let dashboardServices=[];
+    try{
+      const storedServices=JSON.parse(localStorage.getItem("corte_paquetes_services_v1")||"[]");
+      if(Array.isArray(storedServices)) dashboardServices=storedServices;
+    }catch(e){}
+    allMoney+=dashboardServices.reduce((sum,x)=>sum+Number(x&&x.amount||0),0);
     $v27("dashboardV31AllMoney").textContent=typeof money==="function"?money(allMoney):`$${allMoney.toFixed(2)}`;
     $v27("dashboardV31BestWeek").textContent=bestWeekTotal?`${bestWeekTotal} paquetes`:"—";
     $v27("dashboardV31BestWeekSub").textContent=bestWeekTotal?`Semana ${fmtWeek(bestWeekKey)}`:"Aún no hay suficientes datos";
