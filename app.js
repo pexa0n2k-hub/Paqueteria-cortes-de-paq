@@ -4,6 +4,14 @@
 const $ = id => document.getElementById(id);
 const DB_KEY = "corte_paquetes_data";
 const SERVICES_KEY = "corte_paquetes_services_v1";
+const PAYMENTS_KEY = "corte_paquetes_payments_v1";
+function readPayments(){
+  try{const v=JSON.parse(localStorage.getItem(PAYMENTS_KEY)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}
+}
+function writePayments(list){
+  try{localStorage.setItem(PAYMENTS_KEY,JSON.stringify(list));return true;}
+  catch(e){alert("No se pudo guardar el pago. El almacenamiento está lleno.");return false;}
+}
 let services = readServices();
 function readServices(){ try{ const v=JSON.parse(localStorage.getItem(SERVICES_KEY)||"[]"); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
 function saveServices(){ try{localStorage.setItem(SERVICES_KEY,JSON.stringify(services));return true;}catch(e){alert("No se pudo guardar el servicio. El almacenamiento está lleno.");return false;} }
@@ -217,6 +225,9 @@ function cutDataForRange(start,end,forcedRate=null){
   const adv=advances.reduce((sum,x)=>sum+Number(x.amount||0),0);
   const serviceEntries=services.filter(x=>x.date>=startKey&&x.date<=endKey).map(x=>({...x}));
   const serviceTotal=serviceEntries.reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+  const payments=readPayments().filter(x=>x.weekStart===startKey).map(x=>({...x}));
+  const paid=payments.reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+  const balance=Math.max(0,total*rate+serviceTotal-adv-paid);
   const days=[];
   for(let i=0;i<7;i++){
     const dt=new Date(startDate);dt.setDate(startDate.getDate()+i);
@@ -225,7 +236,7 @@ function cutDataForRange(start,end,forcedRate=null){
   }
   return {
     start:startDate,end:endDate,startKey,endKey,total,rate,gross:total*rate,adv,serviceTotal,net:total*rate+serviceTotal-adv,
-    entries,advances,serviceEntries,serviceTotal,days,
+    entries,advances,serviceEntries,serviceTotal,payments,paid,balance,days,
     bg:state.settings.bg||null,shade:Number(state.settings.shade??62),
     accentMode:state.settings.accentMode||"auto",accent:state.settings.accent||"#72F4FF"
   };
@@ -241,12 +252,15 @@ function snapshotFromCut(cut){
     adv:Number(cut.adv)||0,
     serviceTotal:Number(cut.serviceTotal)||0,
     services:(cut.serviceEntries||[]).map(x=>({...x})),
+    payments:(cut.payments||[]).map(x=>({...x})),
+    paid:Number(cut.paid)||0,balance:Number(cut.balance??((Number(cut.net)||0)-(Number(cut.paid)||0)))||0,
     net:Number(cut.net)||0,
+    closed:!!cut.closed,closedAt:cut.closedAt||null,
     days:(cut.days||[]).map(x=>({date:x.date,value:Number(x.value)||0,has:!!x.has})),
     advances:(cut.advances||[]).map(x=>({date:x.date,amount:Number(x.amount)||0,concept:String(x.concept||"Préstamo")})),
     bg:cut.bg||null,shade:Number(cut.shade??62),
     accentMode:cut.accentMode||"auto",accent:cut.accent||"#72F4FF",
-    savedAt:Date.now(),version:"1.42.6"
+    savedAt:Date.now(),version:"1.42.8"
   };
 }
 function saveWeeklyCut(cut){
@@ -262,6 +276,9 @@ function archiveCompletedWeeks(){
   const keys=new Set([...Object.keys(state.records),...Object.keys(state.advances),...services.map(x=>x.date)]);
   const weeks=[...keys].filter(Boolean).map(weekKey).filter(w=>w&&w<currentStart);
   for(const w of new Set(weeks)){
+    // A manually closed week is a frozen snapshot; auto-archive must not overwrite it.
+    const existing=readWeeklyCuts().find(x=>x.weekStart===w);
+    if(existing&&existing.closed)continue;
     const st=parseDate(w), en=new Date(st);en.setDate(st.getDate()+6);
     saveWeeklyCut(cutDataForRange(st,en,rateFor(dateKey(en))));
   }
@@ -269,7 +286,7 @@ function archiveCompletedWeeks(){
 function snapshotToCut(s){
   const st=parseDate(s.weekStart),en=parseDate(s.weekEnd);
   const entries=(s.days||[]).filter(x=>x.has||Number(x.value)>0).map(x=>[x.date,Number(x.value)||0]);
-  return {start:st,end:en,startKey:s.weekStart,endKey:s.weekEnd,total:Number(s.total)||0,rate:Number(s.rate)||0,gross:Number(s.gross)||0,adv:Number(s.adv)||0,serviceTotal:Number(s.serviceTotal)||0,services:s.services||[],net:Number(s.net)||0,entries,advances:s.advances||[],serviceEntries:s.services||[],days:s.days||[],bg:s.bg||null,shade:Number(s.shade??62),accentMode:s.accentMode||"auto",accent:s.accent||"#72F4FF",historical:true,id:s.id};
+  return {start:st,end:en,startKey:s.weekStart,endKey:s.weekEnd,total:Number(s.total)||0,rate:Number(s.rate)||0,gross:Number(s.gross)||0,adv:Number(s.adv)||0,serviceTotal:Number(s.serviceTotal)||0,services:s.services||[],payments:s.payments||[],paid:Number(s.paid)||0,balance:Number(s.balance??((Number(s.net)||0)-(Number(s.paid)||0)))||0,net:Number(s.net)||0,closed:!!s.closed,closedAt:s.closedAt||null,entries,advances:s.advances||[],serviceEntries:s.services||[],days:s.days||[],bg:s.bg||null,shade:Number(s.shade??62),accentMode:s.accentMode||"auto",accent:s.accent||"#72F4FF",historical:true,id:s.id};
 }
 function formatCutRange(c){
   const a=parseDate(c.weekStart),b=parseDate(c.weekEnd);
@@ -285,14 +302,14 @@ function renderCutHistoryList(){
   const box=$("cutHistoryBody");if(!box)return;
   const cuts=readWeeklyCuts();
   box.innerHTML=cuts.length?cuts.map(c=>`<article class="cutHistoryItem glass">
-    <div class="cutHistoryMain"><div class="eyebrow">CORTE SEMANAL</div><h3>${formatCutRange(c)}</h3><div class="cutHistoryStats"><span>📦 <b>${Number(c.total)||0}</b> paquetes</span><span>💰 <b>${money(c.net)}</b> a recibir</span><span>💵 ${money(c.rate)}/paq</span></div></div>
+    <div class="cutHistoryMain"><div class="eyebrow">CORTE SEMANAL</div><h3>${formatCutRange(c)}</h3><div class="cutHistoryStats"><span>📦 <b>${Number(c.total)||0}</b> paquetes</span><span>💰 <b>${money(c.net)}</b> generado</span><span>💵 ${money(c.rate)}/paq</span><span>💸 <b>${money(c.paid||0)}</b> recibido</span></div>${c.closed?'<div class="closedCutTag">🔒 CORTE CERRADO</div>':''}</div>
     <div class="cutHistoryActions"><button class="glass action" onclick="viewSavedCut('${esc(c.id)}')">👁️ Ver</button><button class="neonBtn action" onclick="shareSavedCut('${esc(c.id)}')">📲 Compartir</button><button class="glass action danger" onclick="deleteSavedCut('${esc(c.id)}')">🗑️</button></div>
   </article>`).join(""):`<div class="historyHint">Aún no tienes cortes guardados. Al compartir un corte se guardará automáticamente.</div>`;
 }
 window.viewSavedCut=id=>{
   const c=readWeeklyCuts().find(x=>x.id===id);if(!c)return;
   const days=(c.days||[]).map(x=>`<div class="savedDay"><span>${parseDate(x.date).toLocaleDateString("es-MX",{weekday:"short",day:"2-digit",month:"2-digit"})}</span><b>${Number(x.value)||0}</b></div>`).join("");
-  $("cutHistoryBody").innerHTML=`<div class="cutDetail glass"><button class="glass backCut" onclick="renderCutHistoryList()">← Volver a cortes</button><div class="eyebrow">CORTE GUARDADO</div><h2>${formatCutRange(c)}</h2><div class="cutDetailHero"><strong>${Number(c.total)||0}</strong><span>paquetes</span><b>${money(c.net)}</b><span>a recibir</span></div><div class="cutDetailGrid"><div><small>Tarifa</small><b>${money(c.rate)}</b></div><div><small>Bruto</small><b>${money(c.gross)}</b></div><div><small>Adelantos</small><b>-${money(c.adv)}</b></div></div><h3>Resumen diario</h3><div class="savedDays">${days}</div><div class="actions"><button class="glass action danger" onclick="deleteSavedCut('${esc(c.id)}')">🗑️ Eliminar</button><button class="neonBtn action" onclick="shareSavedCut('${esc(c.id)}')">📲 Compartir nuevamente</button></div></div>`;
+  $("cutHistoryBody").innerHTML=`<div class="cutDetail glass"><button class="glass backCut" onclick="renderCutHistoryList()">← Volver a cortes</button><div class="eyebrow">CORTE GUARDADO</div><h2>${formatCutRange(c)}</h2><div class="cutDetailHero"><strong>${Number(c.total)||0}</strong><span>paquetes</span><b>${money(c.net)}</b><span>a recibir</span></div><div class="cutDetailGrid"><div><small>Tarifa</small><b>${money(c.rate)}</b></div><div><small>Bruto</small><b>${money(c.gross)}</b></div><div><small>Adelantos</small><b>-${money(c.adv)}</b></div><div><small>Recibido</small><b>${money(c.paid||0)}</b></div><div><small>Pendiente</small><b>${money(c.balance??((Number(c.net)||0)-(Number(c.paid)||0)))}</b></div></div>${c.closed?'<p class="closedCutTag">🔒 Semana cerrada · corte congelado</p>':''}<h3>Resumen diario</h3><div class="savedDays">${days}</div><div class="actions"><button class="glass action danger" onclick="deleteSavedCut('${esc(c.id)}')">🗑️ Eliminar</button><button class="neonBtn action" onclick="shareSavedCut('${esc(c.id)}')">📲 Compartir nuevamente</button></div></div>`;
 };
 window.deleteSavedCut=id=>{
   const c=readWeeklyCuts().find(x=>x.id===id);if(!c)return;
@@ -736,9 +753,82 @@ function saveService(){
 window.editService=id=>{const x=services.find(s=>s.id===id);if(!x)return;const a=prompt("Monto del servicio (MXN):",x.amount);if(a===null)return;const n=Number(a);if(!Number.isFinite(n)||n<=0){alert("Monto inválido.");return;}const note=prompt("Nota del servicio:",x.note||"");if(note===null)return;x.amount=n;x.note=note.trim();if(saveServices()){renderServices();render();}};
 window.deleteService=id=>{if(!confirm("¿Eliminar este servicio registrado?"))return;services=services.filter(x=>x.id!==id);if(saveServices()){renderServices();render();}};
 $("openServices").onclick=openServices;$("closeServices").onclick=closeServices;$("saveService").onclick=saveService;
+$("openPayments").onclick=openPayments;$("closePayments").onclick=closePayments;$("savePayment").onclick=addPayment;$("closeWeekBtn").onclick=closeCurrentWeek;
 
 function currentCutData(){
+  const weekStart=paymentWeekStart(),saved=readWeeklyCuts().find(x=>x.weekStart===weekStart);
+  if(saved&&saved.closed){
+    const frozen=snapshotToCut(saved);
+    const payments=readPayments().filter(x=>x.weekStart===weekStart).map(x=>({...x}));
+    const paid=payments.reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+    frozen.payments=payments;frozen.paid=paid;frozen.balance=Math.max(0,(Number(frozen.net)||0)-paid);
+    return frozen;
+  }
   return cutDataForRange(monday(new Date()),sunday(new Date()),rateFor(dateKey(new Date())));
+}
+function paymentWeekStart(){return dateKey(monday(new Date()));}
+function renderPaymentPanel(){
+  const weekStart=paymentWeekStart(), saved=readWeeklyCuts().find(x=>x.weekStart===weekStart);
+  const cut=saved&&saved.closed?snapshotToCut(saved):currentCutData();
+  const list=readPayments().filter(x=>x.weekStart===weekStart).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const paid=list.reduce((s,x)=>s+(Number(x.amount)||0),0);
+  const balance=Math.max(0,cut.net-paid);
+  $("paymentGenerated").textContent=money(cut.net);
+  $("paymentReceived").textContent=money(paid);
+  $("paymentBalance").textContent=money(balance);
+  $("weekClosedStatus").textContent=saved&&saved.closed?"🔒 Semana cerrada":"Semana abierta";
+  $("closeWeekBtn").textContent=saved&&saved.closed?"✓ Semana cerrada":"🔒 Cerrar semana";
+  $("closeWeekBtn").disabled=!!(saved&&saved.closed);
+  $("paymentList").innerHTML=list.length?list.map(x=>`<article class="paymentItem glass"><div><b>${parseDate(x.date).toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"short"})}</b><small>${esc(x.note||"Pago recibido")}</small></div><strong>${money(x.amount)}</strong><button class="glass action danger" onclick="deletePayment('${esc(x.id)}')" aria-label="Eliminar pago">×</button></article>`).join(""):`<p class="muted smallText">Aún no registras pagos de esta semana.</p>`;
+}
+function openPayments(){
+  $("paymentDate").value=dateKey(new Date());
+  $("paymentAmount").value="";
+  $("paymentNote").value="";
+  $("paymentsPanel").classList.remove("hidden");
+  renderPaymentPanel();
+}
+function closePayments(){$("paymentsPanel").classList.add("hidden");}
+function addPayment(){
+  const amount=Number($("paymentAmount").value),date=$("paymentDate").value||dateKey(new Date()),note=$("paymentNote").value.trim();
+  if(!Number.isFinite(amount)||amount<=0){alert("Ingresa un monto válido.");return;}
+  const weekStart=dateKey(monday(parseDate(date)));
+  if(weekStart!==paymentWeekStart()){alert("Registra aquí únicamente pagos de esta semana. Para una semana anterior, abre su corte guardado.");return;}
+  const list=readPayments();
+  list.push({id:"pay-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),weekStart,date,amount,note});
+  if(!writePayments(list))return;
+  const closedCut=readWeeklyCuts().find(x=>x.weekStart===weekStart);
+  if(closedCut&&closedCut.closed){
+    const weekPayments=list.filter(x=>x.weekStart===weekStart);
+    const paidTotal=weekPayments.reduce((s,x)=>s+(Number(x.amount)||0),0);
+    const updated=readWeeklyCuts().map(x=>x.weekStart===weekStart?{...x,payments:weekPayments,paid:paidTotal,balance:Math.max(0,(Number(x.net)||0)-paidTotal)}:x);
+    writeWeeklyCuts(updated);
+  }
+  $("paymentAmount").value="";$("paymentNote").value="";
+  renderPaymentPanel();
+}
+window.deletePayment=id=>{
+  if(!confirm("¿Eliminar este pago registrado?"))return;
+  const all=readPayments(),removed=all.find(x=>x.id===id);
+  if(!writePayments(all.filter(x=>x.id!==id)))return;
+  if(removed){
+    const weekStart=removed.weekStart,cut=readWeeklyCuts().find(x=>x.weekStart===weekStart);
+    if(cut&&cut.closed){
+      const remaining=readPayments().filter(x=>x.weekStart===weekStart),paid=remaining.reduce((s,x)=>s+(Number(x.amount)||0),0);
+      writeWeeklyCuts(readWeeklyCuts().map(x=>x.weekStart===weekStart?{...x,payments:remaining,paid,balance:Math.max(0,(Number(x.net)||0)-paid)}:x));
+    }
+  }
+  renderPaymentPanel();
+};
+function closeCurrentWeek(){
+  const weekStart=paymentWeekStart(),existing=readWeeklyCuts().find(x=>x.weekStart===weekStart);
+  if(existing&&existing.closed){alert("Esta semana ya está cerrada.");return;}
+  if(!confirm("¿Cerrar y guardar el corte de esta semana? Se guardará una fotografía de paquetes, tarifas, servicios, adelantos y pagos. Tus registros diarios no se borrarán."))return;
+  const cut=currentCutData();cut.closed=true;cut.closedAt=new Date().toISOString();
+  const snap=saveWeeklyCut(cut);
+  if(!snap){alert("No se pudo guardar el corte.");return;}
+  renderPaymentPanel();
+  alert("Semana cerrada y corte guardado. Puedes verlo o compartirlo desde Cortes guardados.");
 }
 function rr(ctx,x,y,w,h,r){const q=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+q,y);ctx.arcTo(x+w,y,x+w,y+h,q);ctx.arcTo(x+w,y+h,x,y+h,q);ctx.arcTo(x,y+h,x,y,q);ctx.arcTo(x,y,x+w,y,q);ctx.closePath()}
 function dg(ctx,x,y,w,h,r=28){
@@ -1005,10 +1095,12 @@ async function renderShareImage(cut=null){
         text(note,310,yy,14,"500",muted);
       }
     });
-    if(serviceRows.length>3) text(`Se muestran los 3 primeros · ${serviceRows.length-3} más`,88,1100,13,"600",muted);
+    if(serviceRows.length>3) text(`Se muestran los 3 primeros · ${serviceRows.length-3} más`,88,1087,13,"600",muted);
   }else{
     text("Sin servicios adicionales registrados esta semana",88,1030,17,"500",muted);
   }
+  text(`RECIBIDO  ${money(d.paid||0)}`,76,1100,15,"800",mint);
+  text(`PENDIENTE  ${money(d.balance??Math.max(0,(d.net||0)-(d.paid||0)))}`,610,1100,15,"800",white);
 
   // Resumen diario — siempre 7 días lunes a domingo.
   dg(ctx,42,1130,996,278,25);
