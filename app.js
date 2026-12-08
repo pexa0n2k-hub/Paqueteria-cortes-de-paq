@@ -425,7 +425,7 @@ function applyTheme(theme=getTheme(),persist=true){
   return theme;
 }
 function bindThemes(){
-  buildExtendedThemes();
+  try{buildExtendedThemes();}catch(themeCatalogError){console.error("No se pudo cargar el catálogo extendido de temas",themeCatalogError);}
   applyTheme(getTheme(),false);
   document.querySelectorAll(".themeOption").forEach(btn=>{
     btn.addEventListener("click",()=>{

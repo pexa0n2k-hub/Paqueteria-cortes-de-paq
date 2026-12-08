@@ -10,3 +10,7 @@ VERSION 1.43.0 — 200 TEMAS COMPLETOS PARA LA APP
 - Los temas nuevos también aportan su color principal al corte compartido.
 - Buscador dentro del selector para encontrar rápidamente los temas.
 - Se conservan los 34 temas previos y los 120 estilos decorativos de compartir.
+
+
+VERSION 1.43.1 — CORRECCIÓN DE ARRANQUE
+- Protección para que un error al cargar el catálogo de 200 temas no detenga el inicio de la app ni el botón Configuración.
