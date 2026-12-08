@@ -151,6 +151,256 @@ const THEMES={
   overlayInferno:{label:"29 · Overlay Inferno"}, overlayFrame:{label:"30 · Overlay Frame Pro"},
   cyberHud:{label:"31 · Cyber HUD Neon"}, mechaRed:{label:"32 · Mecha Red Armor"}, neonStream:{label:"33 · Neon Stream"}, crystalTech:{label:"34 · Crystal Tech"}
 };
+
+/* ===== 200 additional full-app themes: 20 visual skins x 10 palettes ===== */
+const EXTRA_THEMES={
+  theme200_001:{label:"001 · Glass Aurora Arctic Cyan"},
+  theme200_002:{label:"002 · Glass Aurora Royal Violet"},
+  theme200_003:{label:"003 · Glass Aurora Ruby Red"},
+  theme200_004:{label:"004 · Glass Aurora Emerald"},
+  theme200_005:{label:"005 · Glass Aurora Golden Hour"},
+  theme200_006:{label:"006 · Glass Aurora Electric Blue"},
+  theme200_007:{label:"007 · Glass Aurora Rose Quartz"},
+  theme200_008:{label:"008 · Glass Aurora Toxic Lime"},
+  theme200_009:{label:"009 · Glass Aurora Solar Orange"},
+  theme200_010:{label:"010 · Glass Aurora Pure Silver"},
+  theme200_011:{label:"011 · Neon Grid Arctic Cyan"},
+  theme200_012:{label:"012 · Neon Grid Royal Violet"},
+  theme200_013:{label:"013 · Neon Grid Ruby Red"},
+  theme200_014:{label:"014 · Neon Grid Emerald"},
+  theme200_015:{label:"015 · Neon Grid Golden Hour"},
+  theme200_016:{label:"016 · Neon Grid Electric Blue"},
+  theme200_017:{label:"017 · Neon Grid Rose Quartz"},
+  theme200_018:{label:"018 · Neon Grid Toxic Lime"},
+  theme200_019:{label:"019 · Neon Grid Solar Orange"},
+  theme200_020:{label:"020 · Neon Grid Pure Silver"},
+  theme200_021:{label:"021 · Soft Bubble Arctic Cyan"},
+  theme200_022:{label:"022 · Soft Bubble Royal Violet"},
+  theme200_023:{label:"023 · Soft Bubble Ruby Red"},
+  theme200_024:{label:"024 · Soft Bubble Emerald"},
+  theme200_025:{label:"025 · Soft Bubble Golden Hour"},
+  theme200_026:{label:"026 · Soft Bubble Electric Blue"},
+  theme200_027:{label:"027 · Soft Bubble Rose Quartz"},
+  theme200_028:{label:"028 · Soft Bubble Toxic Lime"},
+  theme200_029:{label:"029 · Soft Bubble Solar Orange"},
+  theme200_030:{label:"030 · Soft Bubble Pure Silver"},
+  theme200_031:{label:"031 · Obsidian Edge Arctic Cyan"},
+  theme200_032:{label:"032 · Obsidian Edge Royal Violet"},
+  theme200_033:{label:"033 · Obsidian Edge Ruby Red"},
+  theme200_034:{label:"034 · Obsidian Edge Emerald"},
+  theme200_035:{label:"035 · Obsidian Edge Golden Hour"},
+  theme200_036:{label:"036 · Obsidian Edge Electric Blue"},
+  theme200_037:{label:"037 · Obsidian Edge Rose Quartz"},
+  theme200_038:{label:"038 · Obsidian Edge Toxic Lime"},
+  theme200_039:{label:"039 · Obsidian Edge Solar Orange"},
+  theme200_040:{label:"040 · Obsidian Edge Pure Silver"},
+  theme200_041:{label:"041 · Crystal Facets Arctic Cyan"},
+  theme200_042:{label:"042 · Crystal Facets Royal Violet"},
+  theme200_043:{label:"043 · Crystal Facets Ruby Red"},
+  theme200_044:{label:"044 · Crystal Facets Emerald"},
+  theme200_045:{label:"045 · Crystal Facets Golden Hour"},
+  theme200_046:{label:"046 · Crystal Facets Electric Blue"},
+  theme200_047:{label:"047 · Crystal Facets Rose Quartz"},
+  theme200_048:{label:"048 · Crystal Facets Toxic Lime"},
+  theme200_049:{label:"049 · Crystal Facets Solar Orange"},
+  theme200_050:{label:"050 · Crystal Facets Pure Silver"},
+  theme200_051:{label:"051 · Cyber HUD Arctic Cyan"},
+  theme200_052:{label:"052 · Cyber HUD Royal Violet"},
+  theme200_053:{label:"053 · Cyber HUD Ruby Red"},
+  theme200_054:{label:"054 · Cyber HUD Emerald"},
+  theme200_055:{label:"055 · Cyber HUD Golden Hour"},
+  theme200_056:{label:"056 · Cyber HUD Electric Blue"},
+  theme200_057:{label:"057 · Cyber HUD Rose Quartz"},
+  theme200_058:{label:"058 · Cyber HUD Toxic Lime"},
+  theme200_059:{label:"059 · Cyber HUD Solar Orange"},
+  theme200_060:{label:"060 · Cyber HUD Pure Silver"},
+  theme200_061:{label:"061 · Luxury Frame Arctic Cyan"},
+  theme200_062:{label:"062 · Luxury Frame Royal Violet"},
+  theme200_063:{label:"063 · Luxury Frame Ruby Red"},
+  theme200_064:{label:"064 · Luxury Frame Emerald"},
+  theme200_065:{label:"065 · Luxury Frame Golden Hour"},
+  theme200_066:{label:"066 · Luxury Frame Electric Blue"},
+  theme200_067:{label:"067 · Luxury Frame Rose Quartz"},
+  theme200_068:{label:"068 · Luxury Frame Toxic Lime"},
+  theme200_069:{label:"069 · Luxury Frame Solar Orange"},
+  theme200_070:{label:"070 · Luxury Frame Pure Silver"},
+  theme200_071:{label:"071 · Round Minimal Arctic Cyan"},
+  theme200_072:{label:"072 · Round Minimal Royal Violet"},
+  theme200_073:{label:"073 · Round Minimal Ruby Red"},
+  theme200_074:{label:"074 · Round Minimal Emerald"},
+  theme200_075:{label:"075 · Round Minimal Golden Hour"},
+  theme200_076:{label:"076 · Round Minimal Electric Blue"},
+  theme200_077:{label:"077 · Round Minimal Rose Quartz"},
+  theme200_078:{label:"078 · Round Minimal Toxic Lime"},
+  theme200_079:{label:"079 · Round Minimal Solar Orange"},
+  theme200_080:{label:"080 · Round Minimal Pure Silver"},
+  theme200_081:{label:"081 · Hex Matrix Arctic Cyan"},
+  theme200_082:{label:"082 · Hex Matrix Royal Violet"},
+  theme200_083:{label:"083 · Hex Matrix Ruby Red"},
+  theme200_084:{label:"084 · Hex Matrix Emerald"},
+  theme200_085:{label:"085 · Hex Matrix Golden Hour"},
+  theme200_086:{label:"086 · Hex Matrix Electric Blue"},
+  theme200_087:{label:"087 · Hex Matrix Rose Quartz"},
+  theme200_088:{label:"088 · Hex Matrix Toxic Lime"},
+  theme200_089:{label:"089 · Hex Matrix Solar Orange"},
+  theme200_090:{label:"090 · Hex Matrix Pure Silver"},
+  theme200_091:{label:"091 · Wave Fluid Arctic Cyan"},
+  theme200_092:{label:"092 · Wave Fluid Royal Violet"},
+  theme200_093:{label:"093 · Wave Fluid Ruby Red"},
+  theme200_094:{label:"094 · Wave Fluid Emerald"},
+  theme200_095:{label:"095 · Wave Fluid Golden Hour"},
+  theme200_096:{label:"096 · Wave Fluid Electric Blue"},
+  theme200_097:{label:"097 · Wave Fluid Rose Quartz"},
+  theme200_098:{label:"098 · Wave Fluid Toxic Lime"},
+  theme200_099:{label:"099 · Wave Fluid Solar Orange"},
+  theme200_100:{label:"100 · Wave Fluid Pure Silver"},
+  theme200_101:{label:"101 · Tech Blueprint Arctic Cyan"},
+  theme200_102:{label:"102 · Tech Blueprint Royal Violet"},
+  theme200_103:{label:"103 · Tech Blueprint Ruby Red"},
+  theme200_104:{label:"104 · Tech Blueprint Emerald"},
+  theme200_105:{label:"105 · Tech Blueprint Golden Hour"},
+  theme200_106:{label:"106 · Tech Blueprint Electric Blue"},
+  theme200_107:{label:"107 · Tech Blueprint Rose Quartz"},
+  theme200_108:{label:"108 · Tech Blueprint Toxic Lime"},
+  theme200_109:{label:"109 · Tech Blueprint Solar Orange"},
+  theme200_110:{label:"110 · Tech Blueprint Pure Silver"},
+  theme200_111:{label:"111 · Retro Pixel Arctic Cyan"},
+  theme200_112:{label:"112 · Retro Pixel Royal Violet"},
+  theme200_113:{label:"113 · Retro Pixel Ruby Red"},
+  theme200_114:{label:"114 · Retro Pixel Emerald"},
+  theme200_115:{label:"115 · Retro Pixel Golden Hour"},
+  theme200_116:{label:"116 · Retro Pixel Electric Blue"},
+  theme200_117:{label:"117 · Retro Pixel Rose Quartz"},
+  theme200_118:{label:"118 · Retro Pixel Toxic Lime"},
+  theme200_119:{label:"119 · Retro Pixel Solar Orange"},
+  theme200_120:{label:"120 · Retro Pixel Pure Silver"},
+  theme200_121:{label:"121 · Satin Matte Arctic Cyan"},
+  theme200_122:{label:"122 · Satin Matte Royal Violet"},
+  theme200_123:{label:"123 · Satin Matte Ruby Red"},
+  theme200_124:{label:"124 · Satin Matte Emerald"},
+  theme200_125:{label:"125 · Satin Matte Golden Hour"},
+  theme200_126:{label:"126 · Satin Matte Electric Blue"},
+  theme200_127:{label:"127 · Satin Matte Rose Quartz"},
+  theme200_128:{label:"128 · Satin Matte Toxic Lime"},
+  theme200_129:{label:"129 · Satin Matte Solar Orange"},
+  theme200_130:{label:"130 · Satin Matte Pure Silver"},
+  theme200_131:{label:"131 · Cosmic Glow Arctic Cyan"},
+  theme200_132:{label:"132 · Cosmic Glow Royal Violet"},
+  theme200_133:{label:"133 · Cosmic Glow Ruby Red"},
+  theme200_134:{label:"134 · Cosmic Glow Emerald"},
+  theme200_135:{label:"135 · Cosmic Glow Golden Hour"},
+  theme200_136:{label:"136 · Cosmic Glow Electric Blue"},
+  theme200_137:{label:"137 · Cosmic Glow Rose Quartz"},
+  theme200_138:{label:"138 · Cosmic Glow Toxic Lime"},
+  theme200_139:{label:"139 · Cosmic Glow Solar Orange"},
+  theme200_140:{label:"140 · Cosmic Glow Pure Silver"},
+  theme200_141:{label:"141 · Metallic Armor Arctic Cyan"},
+  theme200_142:{label:"142 · Metallic Armor Royal Violet"},
+  theme200_143:{label:"143 · Metallic Armor Ruby Red"},
+  theme200_144:{label:"144 · Metallic Armor Emerald"},
+  theme200_145:{label:"145 · Metallic Armor Golden Hour"},
+  theme200_146:{label:"146 · Metallic Armor Electric Blue"},
+  theme200_147:{label:"147 · Metallic Armor Rose Quartz"},
+  theme200_148:{label:"148 · Metallic Armor Toxic Lime"},
+  theme200_149:{label:"149 · Metallic Armor Solar Orange"},
+  theme200_150:{label:"150 · Metallic Armor Pure Silver"},
+  theme200_151:{label:"151 · Tokyo Pulse Arctic Cyan"},
+  theme200_152:{label:"152 · Tokyo Pulse Royal Violet"},
+  theme200_153:{label:"153 · Tokyo Pulse Ruby Red"},
+  theme200_154:{label:"154 · Tokyo Pulse Emerald"},
+  theme200_155:{label:"155 · Tokyo Pulse Golden Hour"},
+  theme200_156:{label:"156 · Tokyo Pulse Electric Blue"},
+  theme200_157:{label:"157 · Tokyo Pulse Rose Quartz"},
+  theme200_158:{label:"158 · Tokyo Pulse Toxic Lime"},
+  theme200_159:{label:"159 · Tokyo Pulse Solar Orange"},
+  theme200_160:{label:"160 · Tokyo Pulse Pure Silver"},
+  theme200_161:{label:"161 · Deep Ocean Arctic Cyan"},
+  theme200_162:{label:"162 · Deep Ocean Royal Violet"},
+  theme200_163:{label:"163 · Deep Ocean Ruby Red"},
+  theme200_164:{label:"164 · Deep Ocean Emerald"},
+  theme200_165:{label:"165 · Deep Ocean Golden Hour"},
+  theme200_166:{label:"166 · Deep Ocean Electric Blue"},
+  theme200_167:{label:"167 · Deep Ocean Rose Quartz"},
+  theme200_168:{label:"168 · Deep Ocean Toxic Lime"},
+  theme200_169:{label:"169 · Deep Ocean Solar Orange"},
+  theme200_170:{label:"170 · Deep Ocean Pure Silver"},
+  theme200_171:{label:"171 · Prism Glass Arctic Cyan"},
+  theme200_172:{label:"172 · Prism Glass Royal Violet"},
+  theme200_173:{label:"173 · Prism Glass Ruby Red"},
+  theme200_174:{label:"174 · Prism Glass Emerald"},
+  theme200_175:{label:"175 · Prism Glass Golden Hour"},
+  theme200_176:{label:"176 · Prism Glass Electric Blue"},
+  theme200_177:{label:"177 · Prism Glass Rose Quartz"},
+  theme200_178:{label:"178 · Prism Glass Toxic Lime"},
+  theme200_179:{label:"179 · Prism Glass Solar Orange"},
+  theme200_180:{label:"180 · Prism Glass Pure Silver"},
+  theme200_181:{label:"181 · Editorial Card Arctic Cyan"},
+  theme200_182:{label:"182 · Editorial Card Royal Violet"},
+  theme200_183:{label:"183 · Editorial Card Ruby Red"},
+  theme200_184:{label:"184 · Editorial Card Emerald"},
+  theme200_185:{label:"185 · Editorial Card Golden Hour"},
+  theme200_186:{label:"186 · Editorial Card Electric Blue"},
+  theme200_187:{label:"187 · Editorial Card Rose Quartz"},
+  theme200_188:{label:"188 · Editorial Card Toxic Lime"},
+  theme200_189:{label:"189 · Editorial Card Solar Orange"},
+  theme200_190:{label:"190 · Editorial Card Pure Silver"},
+  theme200_191:{label:"191 · Circuit Pro Arctic Cyan"},
+  theme200_192:{label:"192 · Circuit Pro Royal Violet"},
+  theme200_193:{label:"193 · Circuit Pro Ruby Red"},
+  theme200_194:{label:"194 · Circuit Pro Emerald"},
+  theme200_195:{label:"195 · Circuit Pro Golden Hour"},
+  theme200_196:{label:"196 · Circuit Pro Electric Blue"},
+  theme200_197:{label:"197 · Circuit Pro Rose Quartz"},
+  theme200_198:{label:"198 · Circuit Pro Toxic Lime"},
+  theme200_199:{label:"199 · Circuit Pro Solar Orange"},
+  theme200_200:{label:"200 · Circuit Pro Pure Silver"},
+};
+Object.assign(THEMES,EXTRA_THEMES);
+const EXTRA_THEME_META={"theme200_001": {"color": "#72F4FF", "radius": 28, "kind": "glass"}, "theme200_002": {"color": "#A78BFA", "radius": 28, "kind": "glass"}, "theme200_003": {"color": "#FF4567", "radius": 28, "kind": "glass"}, "theme200_004": {"color": "#35E6A5", "radius": 28, "kind": "glass"}, "theme200_005": {"color": "#F6C453", "radius": 28, "kind": "glass"}, "theme200_006": {"color": "#4285FF", "radius": 28, "kind": "glass"}, "theme200_007": {"color": "#FF80AB", "radius": 28, "kind": "glass"}, "theme200_008": {"color": "#C5F542", "radius": 28, "kind": "glass"}, "theme200_009": {"color": "#FF8A3D", "radius": 28, "kind": "glass"}, "theme200_010": {"color": "#D6E2F0", "radius": 28, "kind": "glass"}, "theme200_011": {"color": "#72F4FF", "radius": 8, "kind": "grid"}, "theme200_012": {"color": "#A78BFA", "radius": 8, "kind": "grid"}, "theme200_013": {"color": "#FF4567", "radius": 8, "kind": "grid"}, "theme200_014": {"color": "#35E6A5", "radius": 8, "kind": "grid"}, "theme200_015": {"color": "#F6C453", "radius": 8, "kind": "grid"}, "theme200_016": {"color": "#4285FF", "radius": 8, "kind": "grid"}, "theme200_017": {"color": "#FF80AB", "radius": 8, "kind": "grid"}, "theme200_018": {"color": "#C5F542", "radius": 8, "kind": "grid"}, "theme200_019": {"color": "#FF8A3D", "radius": 8, "kind": "grid"}, "theme200_020": {"color": "#D6E2F0", "radius": 8, "kind": "grid"}, "theme200_021": {"color": "#72F4FF", "radius": 34, "kind": "bubble"}, "theme200_022": {"color": "#A78BFA", "radius": 34, "kind": "bubble"}, "theme200_023": {"color": "#FF4567", "radius": 34, "kind": "bubble"}, "theme200_024": {"color": "#35E6A5", "radius": 34, "kind": "bubble"}, "theme200_025": {"color": "#F6C453", "radius": 34, "kind": "bubble"}, "theme200_026": {"color": "#4285FF", "radius": 34, "kind": "bubble"}, "theme200_027": {"color": "#FF80AB", "radius": 34, "kind": "bubble"}, "theme200_028": {"color": "#C5F542", "radius": 34, "kind": "bubble"}, "theme200_029": {"color": "#FF8A3D", "radius": 34, "kind": "bubble"}, "theme200_030": {"color": "#D6E2F0", "radius": 34, "kind": "bubble"}, "theme200_031": {"color": "#72F4FF", "radius": 14, "kind": "edge"}, "theme200_032": {"color": "#A78BFA", "radius": 14, "kind": "edge"}, "theme200_033": {"color": "#FF4567", "radius": 14, "kind": "edge"}, "theme200_034": {"color": "#35E6A5", "radius": 14, "kind": "edge"}, "theme200_035": {"color": "#F6C453", "radius": 14, "kind": "edge"}, "theme200_036": {"color": "#4285FF", "radius": 14, "kind": "edge"}, "theme200_037": {"color": "#FF80AB", "radius": 14, "kind": "edge"}, "theme200_038": {"color": "#C5F542", "radius": 14, "kind": "edge"}, "theme200_039": {"color": "#FF8A3D", "radius": 14, "kind": "edge"}, "theme200_040": {"color": "#D6E2F0", "radius": 14, "kind": "edge"}, "theme200_041": {"color": "#72F4FF", "radius": 22, "kind": "crystal"}, "theme200_042": {"color": "#A78BFA", "radius": 22, "kind": "crystal"}, "theme200_043": {"color": "#FF4567", "radius": 22, "kind": "crystal"}, "theme200_044": {"color": "#35E6A5", "radius": 22, "kind": "crystal"}, "theme200_045": {"color": "#F6C453", "radius": 22, "kind": "crystal"}, "theme200_046": {"color": "#4285FF", "radius": 22, "kind": "crystal"}, "theme200_047": {"color": "#FF80AB", "radius": 22, "kind": "crystal"}, "theme200_048": {"color": "#C5F542", "radius": 22, "kind": "crystal"}, "theme200_049": {"color": "#FF8A3D", "radius": 22, "kind": "crystal"}, "theme200_050": {"color": "#D6E2F0", "radius": 22, "kind": "crystal"}, "theme200_051": {"color": "#72F4FF", "radius": 4, "kind": "hud"}, "theme200_052": {"color": "#A78BFA", "radius": 4, "kind": "hud"}, "theme200_053": {"color": "#FF4567", "radius": 4, "kind": "hud"}, "theme200_054": {"color": "#35E6A5", "radius": 4, "kind": "hud"}, "theme200_055": {"color": "#F6C453", "radius": 4, "kind": "hud"}, "theme200_056": {"color": "#4285FF", "radius": 4, "kind": "hud"}, "theme200_057": {"color": "#FF80AB", "radius": 4, "kind": "hud"}, "theme200_058": {"color": "#C5F542", "radius": 4, "kind": "hud"}, "theme200_059": {"color": "#FF8A3D", "radius": 4, "kind": "hud"}, "theme200_060": {"color": "#D6E2F0", "radius": 4, "kind": "hud"}, "theme200_061": {"color": "#72F4FF", "radius": 18, "kind": "luxury"}, "theme200_062": {"color": "#A78BFA", "radius": 18, "kind": "luxury"}, "theme200_063": {"color": "#FF4567", "radius": 18, "kind": "luxury"}, "theme200_064": {"color": "#35E6A5", "radius": 18, "kind": "luxury"}, "theme200_065": {"color": "#F6C453", "radius": 18, "kind": "luxury"}, "theme200_066": {"color": "#4285FF", "radius": 18, "kind": "luxury"}, "theme200_067": {"color": "#FF80AB", "radius": 18, "kind": "luxury"}, "theme200_068": {"color": "#C5F542", "radius": 18, "kind": "luxury"}, "theme200_069": {"color": "#FF8A3D", "radius": 18, "kind": "luxury"}, "theme200_070": {"color": "#D6E2F0", "radius": 18, "kind": "luxury"}, "theme200_071": {"color": "#72F4FF", "radius": 30, "kind": "minimal"}, "theme200_072": {"color": "#A78BFA", "radius": 30, "kind": "minimal"}, "theme200_073": {"color": "#FF4567", "radius": 30, "kind": "minimal"}, "theme200_074": {"color": "#35E6A5", "radius": 30, "kind": "minimal"}, "theme200_075": {"color": "#F6C453", "radius": 30, "kind": "minimal"}, "theme200_076": {"color": "#4285FF", "radius": 30, "kind": "minimal"}, "theme200_077": {"color": "#FF80AB", "radius": 30, "kind": "minimal"}, "theme200_078": {"color": "#C5F542", "radius": 30, "kind": "minimal"}, "theme200_079": {"color": "#FF8A3D", "radius": 30, "kind": "minimal"}, "theme200_080": {"color": "#D6E2F0", "radius": 30, "kind": "minimal"}, "theme200_081": {"color": "#72F4FF", "radius": 8, "kind": "hex"}, "theme200_082": {"color": "#A78BFA", "radius": 8, "kind": "hex"}, "theme200_083": {"color": "#FF4567", "radius": 8, "kind": "hex"}, "theme200_084": {"color": "#35E6A5", "radius": 8, "kind": "hex"}, "theme200_085": {"color": "#F6C453", "radius": 8, "kind": "hex"}, "theme200_086": {"color": "#4285FF", "radius": 8, "kind": "hex"}, "theme200_087": {"color": "#FF80AB", "radius": 8, "kind": "hex"}, "theme200_088": {"color": "#C5F542", "radius": 8, "kind": "hex"}, "theme200_089": {"color": "#FF8A3D", "radius": 8, "kind": "hex"}, "theme200_090": {"color": "#D6E2F0", "radius": 8, "kind": "hex"}, "theme200_091": {"color": "#72F4FF", "radius": 26, "kind": "wave"}, "theme200_092": {"color": "#A78BFA", "radius": 26, "kind": "wave"}, "theme200_093": {"color": "#FF4567", "radius": 26, "kind": "wave"}, "theme200_094": {"color": "#35E6A5", "radius": 26, "kind": "wave"}, "theme200_095": {"color": "#F6C453", "radius": 26, "kind": "wave"}, "theme200_096": {"color": "#4285FF", "radius": 26, "kind": "wave"}, "theme200_097": {"color": "#FF80AB", "radius": 26, "kind": "wave"}, "theme200_098": {"color": "#C5F542", "radius": 26, "kind": "wave"}, "theme200_099": {"color": "#FF8A3D", "radius": 26, "kind": "wave"}, "theme200_100": {"color": "#D6E2F0", "radius": 26, "kind": "wave"}, "theme200_101": {"color": "#72F4FF", "radius": 12, "kind": "blueprint"}, "theme200_102": {"color": "#A78BFA", "radius": 12, "kind": "blueprint"}, "theme200_103": {"color": "#FF4567", "radius": 12, "kind": "blueprint"}, "theme200_104": {"color": "#35E6A5", "radius": 12, "kind": "blueprint"}, "theme200_105": {"color": "#F6C453", "radius": 12, "kind": "blueprint"}, "theme200_106": {"color": "#4285FF", "radius": 12, "kind": "blueprint"}, "theme200_107": {"color": "#FF80AB", "radius": 12, "kind": "blueprint"}, "theme200_108": {"color": "#C5F542", "radius": 12, "kind": "blueprint"}, "theme200_109": {"color": "#FF8A3D", "radius": 12, "kind": "blueprint"}, "theme200_110": {"color": "#D6E2F0", "radius": 12, "kind": "blueprint"}, "theme200_111": {"color": "#72F4FF", "radius": 4, "kind": "pixel"}, "theme200_112": {"color": "#A78BFA", "radius": 4, "kind": "pixel"}, "theme200_113": {"color": "#FF4567", "radius": 4, "kind": "pixel"}, "theme200_114": {"color": "#35E6A5", "radius": 4, "kind": "pixel"}, "theme200_115": {"color": "#F6C453", "radius": 4, "kind": "pixel"}, "theme200_116": {"color": "#4285FF", "radius": 4, "kind": "pixel"}, "theme200_117": {"color": "#FF80AB", "radius": 4, "kind": "pixel"}, "theme200_118": {"color": "#C5F542", "radius": 4, "kind": "pixel"}, "theme200_119": {"color": "#FF8A3D", "radius": 4, "kind": "pixel"}, "theme200_120": {"color": "#D6E2F0", "radius": 4, "kind": "pixel"}, "theme200_121": {"color": "#72F4FF", "radius": 16, "kind": "matte"}, "theme200_122": {"color": "#A78BFA", "radius": 16, "kind": "matte"}, "theme200_123": {"color": "#FF4567", "radius": 16, "kind": "matte"}, "theme200_124": {"color": "#35E6A5", "radius": 16, "kind": "matte"}, "theme200_125": {"color": "#F6C453", "radius": 16, "kind": "matte"}, "theme200_126": {"color": "#4285FF", "radius": 16, "kind": "matte"}, "theme200_127": {"color": "#FF80AB", "radius": 16, "kind": "matte"}, "theme200_128": {"color": "#C5F542", "radius": 16, "kind": "matte"}, "theme200_129": {"color": "#FF8A3D", "radius": 16, "kind": "matte"}, "theme200_130": {"color": "#D6E2F0", "radius": 16, "kind": "matte"}, "theme200_131": {"color": "#72F4FF", "radius": 32, "kind": "cosmic"}, "theme200_132": {"color": "#A78BFA", "radius": 32, "kind": "cosmic"}, "theme200_133": {"color": "#FF4567", "radius": 32, "kind": "cosmic"}, "theme200_134": {"color": "#35E6A5", "radius": 32, "kind": "cosmic"}, "theme200_135": {"color": "#F6C453", "radius": 32, "kind": "cosmic"}, "theme200_136": {"color": "#4285FF", "radius": 32, "kind": "cosmic"}, "theme200_137": {"color": "#FF80AB", "radius": 32, "kind": "cosmic"}, "theme200_138": {"color": "#C5F542", "radius": 32, "kind": "cosmic"}, "theme200_139": {"color": "#FF8A3D", "radius": 32, "kind": "cosmic"}, "theme200_140": {"color": "#D6E2F0", "radius": 32, "kind": "cosmic"}, "theme200_141": {"color": "#72F4FF", "radius": 10, "kind": "metal"}, "theme200_142": {"color": "#A78BFA", "radius": 10, "kind": "metal"}, "theme200_143": {"color": "#FF4567", "radius": 10, "kind": "metal"}, "theme200_144": {"color": "#35E6A5", "radius": 10, "kind": "metal"}, "theme200_145": {"color": "#F6C453", "radius": 10, "kind": "metal"}, "theme200_146": {"color": "#4285FF", "radius": 10, "kind": "metal"}, "theme200_147": {"color": "#FF80AB", "radius": 10, "kind": "metal"}, "theme200_148": {"color": "#C5F542", "radius": 10, "kind": "metal"}, "theme200_149": {"color": "#FF8A3D", "radius": 10, "kind": "metal"}, "theme200_150": {"color": "#D6E2F0", "radius": 10, "kind": "metal"}, "theme200_151": {"color": "#72F4FF", "radius": 20, "kind": "tokyo"}, "theme200_152": {"color": "#A78BFA", "radius": 20, "kind": "tokyo"}, "theme200_153": {"color": "#FF4567", "radius": 20, "kind": "tokyo"}, "theme200_154": {"color": "#35E6A5", "radius": 20, "kind": "tokyo"}, "theme200_155": {"color": "#F6C453", "radius": 20, "kind": "tokyo"}, "theme200_156": {"color": "#4285FF", "radius": 20, "kind": "tokyo"}, "theme200_157": {"color": "#FF80AB", "radius": 20, "kind": "tokyo"}, "theme200_158": {"color": "#C5F542", "radius": 20, "kind": "tokyo"}, "theme200_159": {"color": "#FF8A3D", "radius": 20, "kind": "tokyo"}, "theme200_160": {"color": "#D6E2F0", "radius": 20, "kind": "tokyo"}, "theme200_161": {"color": "#72F4FF", "radius": 24, "kind": "ocean"}, "theme200_162": {"color": "#A78BFA", "radius": 24, "kind": "ocean"}, "theme200_163": {"color": "#FF4567", "radius": 24, "kind": "ocean"}, "theme200_164": {"color": "#35E6A5", "radius": 24, "kind": "ocean"}, "theme200_165": {"color": "#F6C453", "radius": 24, "kind": "ocean"}, "theme200_166": {"color": "#4285FF", "radius": 24, "kind": "ocean"}, "theme200_167": {"color": "#FF80AB", "radius": 24, "kind": "ocean"}, "theme200_168": {"color": "#C5F542", "radius": 24, "kind": "ocean"}, "theme200_169": {"color": "#FF8A3D", "radius": 24, "kind": "ocean"}, "theme200_170": {"color": "#D6E2F0", "radius": 24, "kind": "ocean"}, "theme200_171": {"color": "#72F4FF", "radius": 28, "kind": "prism"}, "theme200_172": {"color": "#A78BFA", "radius": 28, "kind": "prism"}, "theme200_173": {"color": "#FF4567", "radius": 28, "kind": "prism"}, "theme200_174": {"color": "#35E6A5", "radius": 28, "kind": "prism"}, "theme200_175": {"color": "#F6C453", "radius": 28, "kind": "prism"}, "theme200_176": {"color": "#4285FF", "radius": 28, "kind": "prism"}, "theme200_177": {"color": "#FF80AB", "radius": 28, "kind": "prism"}, "theme200_178": {"color": "#C5F542", "radius": 28, "kind": "prism"}, "theme200_179": {"color": "#FF8A3D", "radius": 28, "kind": "prism"}, "theme200_180": {"color": "#D6E2F0", "radius": 28, "kind": "prism"}, "theme200_181": {"color": "#72F4FF", "radius": 6, "kind": "editorial"}, "theme200_182": {"color": "#A78BFA", "radius": 6, "kind": "editorial"}, "theme200_183": {"color": "#FF4567", "radius": 6, "kind": "editorial"}, "theme200_184": {"color": "#35E6A5", "radius": 6, "kind": "editorial"}, "theme200_185": {"color": "#F6C453", "radius": 6, "kind": "editorial"}, "theme200_186": {"color": "#4285FF", "radius": 6, "kind": "editorial"}, "theme200_187": {"color": "#FF80AB", "radius": 6, "kind": "editorial"}, "theme200_188": {"color": "#C5F542", "radius": 6, "kind": "editorial"}, "theme200_189": {"color": "#FF8A3D", "radius": 6, "kind": "editorial"}, "theme200_190": {"color": "#D6E2F0", "radius": 6, "kind": "editorial"}, "theme200_191": {"color": "#72F4FF", "radius": 12, "kind": "circuit"}, "theme200_192": {"color": "#A78BFA", "radius": 12, "kind": "circuit"}, "theme200_193": {"color": "#FF4567", "radius": 12, "kind": "circuit"}, "theme200_194": {"color": "#35E6A5", "radius": 12, "kind": "circuit"}, "theme200_195": {"color": "#F6C453", "radius": 12, "kind": "circuit"}, "theme200_196": {"color": "#4285FF", "radius": 12, "kind": "circuit"}, "theme200_197": {"color": "#FF80AB", "radius": 12, "kind": "circuit"}, "theme200_198": {"color": "#C5F542", "radius": 12, "kind": "circuit"}, "theme200_199": {"color": "#FF8A3D", "radius": 12, "kind": "circuit"}, "theme200_200": {"color": "#D6E2F0", "radius": 12, "kind": "circuit"}};
+function buildExtendedThemes(){
+  const picker=document.getElementById("themePicker");
+  if(!picker || picker.dataset.extra200==="ready") return;
+  picker.dataset.extra200="ready";
+  const search=document.createElement("input");
+  search.type="search";search.className="extraThemeSearch";search.placeholder="Buscar entre 200 temas…";search.setAttribute("aria-label","Buscar tema");
+  search.style.cssText="width:100%;padding:12px 14px;margin:10px 0;border-radius:16px;background:rgba(8,12,24,.82);color:inherit;border:1px solid rgba(255,255,255,.18);";
+  picker.appendChild(search);
+  const style=document.createElement("style");
+  style.id="extra200ThemeStyles";
+  style.textContent=Object.entries(EXTRA_THEME_META).map(([key,m])=>{
+    const rgb=m.color.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16)).join(",");
+    const radius=m.radius+"px";
+    const accent=m.color;
+    let cardBg="linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.045))";
+    let border="rgba("+rgb+",.42)";
+    let shadow="0 16px 40px rgba(0,0,0,.32),0 0 22px rgba("+rgb+",.12)";
+    if(m.kind==="matte"){cardBg="rgba(15,20,32,.94)";shadow="0 12px 30px rgba(0,0,0,.35)";}
+    if(m.kind==="luxury"){cardBg="linear-gradient(145deg,rgba(20,20,25,.98),rgba(5,7,12,.94))";border="rgba("+rgb+",.65)";}
+    if(m.kind==="crystal"||m.kind==="prism"){cardBg="linear-gradient(135deg,rgba(255,255,255,.24),rgba("+rgb+",.08),rgba(255,255,255,.04))";}
+    if(m.kind==="pixel"){radius="6px";cardBg="linear-gradient(135deg,rgba("+rgb+",.16),rgba(8,10,20,.95))";}
+    if(m.kind==="hex"){radius="12px";}
+    if(m.kind==="bubble"){radius="36px";}
+    if(m.kind==="edge"){radius="10px";}
+    if(m.kind==="hud"){radius="4px";}
+    return `body[data-theme="${key}"]{--accent:${accent};--accent-rgb:${rgb};--accent-glow:rgba(${rgb},.34);--accent-soft:rgba(${rgb},.14)}body[data-theme="${key}"] .glass,body[data-theme="${key}"] .card,body[data-theme="${key}"] .panel,body[data-theme="${key}"] .themeOption{border-color:${border}!important;border-radius:${radius}!important;box-shadow:${shadow};background-image:${cardBg}}body[data-theme="${key}"] .primary,body[data-theme="${key}"] .neonBtn,body[data-theme="${key}"] .tab.active{border-color:${accent}!important;box-shadow:0 0 16px rgba(${rgb},.24)}`;
+  }).join("\n");
+  document.head.appendChild(style);
+  const frag=document.createDocumentFragment();
+  Object.entries(EXTRA_THEME_META).forEach(([key,m])=>{
+    const btn=document.createElement("button");
+    btn.type="button";btn.className="themeOption extraThemeOption";btn.dataset.theme=key;btn.setAttribute("role","radio");btn.setAttribute("aria-checked","false");
+    btn.innerHTML=`<span class="themePreview" style="background:linear-gradient(135deg,${m.color},#090d1b);border-radius:${m.radius}px"><i></i><b></b><em></em></span><span><strong>${THEMES[key].label}</strong><small>Nuevo tema · App + compartir</small></span><span class="themeCheck">✓</span>`;
+    frag.appendChild(btn);
+  });
+  picker.appendChild(frag);
+  search.addEventListener("input",()=>{
+    const q=search.value.trim().toLowerCase();
+    picker.querySelectorAll(".extraThemeOption").forEach(btn=>{
+      btn.hidden=!!q && !btn.textContent.toLowerCase().includes(q);
+    });
+  });
+}
+
 function normalizeTheme(value){return THEMES[value]?value:"glass";}
 function getTheme(){
   let theme=state?.settings?.theme||"glass";
@@ -175,6 +425,7 @@ function applyTheme(theme=getTheme(),persist=true){
   return theme;
 }
 function bindThemes(){
+  buildExtendedThemes();
   applyTheme(getTheme(),false);
   document.querySelectorAll(".themeOption").forEach(btn=>{
     btn.addEventListener("click",()=>{
@@ -858,7 +1109,7 @@ function populateShareStylePicker(){const sel=$("shareStyleSelect");if(!sel)retu
 function rr(ctx,x,y,w,h,r){const q=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+q,y);ctx.arcTo(x+w,y,x+w,y+h,q);ctx.arcTo(x+w,y+h,x,y+h,q);ctx.arcTo(x,y+h,x,y,q);ctx.arcTo(x,y,x+w,y,q);ctx.closePath()}
 function dg(ctx,x,y,w,h,r=28){
   const shareTheme=getTheme();
-  const shareAccent=(window.__activeCutShareStyle||getShareStyle()).palette.accent;
+  const shareAccent=(EXTRA_THEME_META[shareTheme]?.color)||(window.__activeCutShareStyle||getShareStyle()).palette.accent;
   const overlayBorderThemes=["overlayRose","overlayViolet","overlayMagenta","overlayMinimal","overlayRed","overlaySilver","overlayPurpleWhite","overlayCyberWave","overlayInferno","overlayFrame"];
   const shareBorder=(window.__activeCutShareStyle||getShareStyle()).palette.border;
   const angularThemes=["angular","hex","hexPro","industrial"];
@@ -867,7 +1118,16 @@ function dg(ctx,x,y,w,h,r=28){
   const q=Math.min(r,w/2,h/2);
   const path=()=>{
     ctx.beginPath();
-    if(shareTheme==="hex"){
+    const extraMeta=EXTRA_THEME_META[shareTheme];
+    if(extraMeta && extraMeta.kind==="hex"){
+      ctx.moveTo(x+w*.10,y);ctx.lineTo(x+w*.90,y);ctx.lineTo(x+w,y+h*.22);ctx.lineTo(x+w,y+h*.78);ctx.lineTo(x+w*.90,y+h);ctx.lineTo(x+w*.10,y+h);ctx.lineTo(x,y+h*.78);ctx.lineTo(x,y+h*.22);ctx.closePath();
+    }else if(extraMeta && ["hud","edge","pixel","metal","circuit"].includes(extraMeta.kind)){
+      ctx.moveTo(x+q*.45,y);ctx.lineTo(x+w-q*.45,y);ctx.lineTo(x+w,y+q*.45);ctx.lineTo(x+w,y+h-q*.45);ctx.lineTo(x+w-q*.45,y+h);ctx.lineTo(x+q*.45,y+h);ctx.lineTo(x,y+h-q*.45);ctx.lineTo(x,y+q*.45);ctx.closePath();
+    }else if(extraMeta && extraMeta.kind==="matte"){
+      ctx.rect(x,y,w,h);
+    }else if(extraMeta && ["bubble","crystal","prism","wave"].includes(extraMeta.kind)){
+      ctx.moveTo(x+w*.12,y);ctx.bezierCurveTo(x+w*.45,y-8,x+w*.88,y-3,x+w,y+h*.20);ctx.lineTo(x+w,y+h*.72);ctx.bezierCurveTo(x+w*.95,y+h*1.08,x+w*.15,y+h*1.04,x,y+h*.72);ctx.lineTo(x,y+h*.25);ctx.closePath();
+    }else if(shareTheme==="hex"){
       ctx.moveTo(x+w*.10,y);ctx.lineTo(x+w*.90,y);ctx.lineTo(x+w,y+h*.22);ctx.lineTo(x+w,y+h*.78);ctx.lineTo(x+w*.90,y+h);ctx.lineTo(x+w*.10,y+h);ctx.lineTo(x,y+h*.78);ctx.lineTo(x,y+h*.22);ctx.closePath();
     }else if(shareTheme==="angular"){
       ctx.moveTo(x,y+q*.45);ctx.lineTo(x+q*.45,y);ctx.lineTo(x+w-q*.5,y);ctx.lineTo(x+w,y+q*.5);ctx.lineTo(x+w,y+h-q*.5);ctx.lineTo(x+w-q*.5,y+h);ctx.lineTo(x+q*.45,y+h);ctx.lineTo(x,y+h-q*.45);ctx.closePath();
@@ -995,7 +1255,7 @@ async function renderShareImage(cut=null){
   // v1.34.5: evita el ReferenceError que impedía abrir/compartir la imagen.
   const theme=getTheme();
   const shareStyle=getShareStyle();window.__activeCutShareStyle=shareStyle;
-  const accent=shareStyle.palette.accent;
+  const accent=(EXTRA_THEME_META[theme]?.color)||shareStyle.palette.accent;
   const rgb=hexRgb(accent)||{r:103,g:232,b:249};
   const accentRgb=`${rgb.r},${rgb.g},${rgb.b}`;
   const isCyber=theme==="cyberpunk", isLuxury=theme==="luxury";

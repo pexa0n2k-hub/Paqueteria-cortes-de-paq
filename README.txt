@@ -2,3 +2,11 @@ CortePaquetes PWA v1.40.4
 Incluye los 20 temas visuales (10 anteriores + 10 nuevos), Expediente Laboral, icono oficial y corrección de caché.
 Para GitHub móvil: subir los archivos individuales de este ZIP a la raíz del repositorio y hacer commit a main.
 Abrir después con ?v=1.40.4. No borrar los datos del navegador.
+
+
+VERSION 1.43.0 — 200 TEMAS COMPLETOS PARA LA APP
+- 200 temas adicionales: 20 estilos visuales x 10 paletas de color.
+- Cambian acento, tratamiento de tarjetas, bordes, radios y efectos.
+- Los temas nuevos también aportan su color principal al corte compartido.
+- Buscador dentro del selector para encontrar rápidamente los temas.
+- Se conservan los 34 temas previos y los 120 estilos decorativos de compartir.
