@@ -14,3 +14,7 @@ VERSION 1.43.0 — 200 TEMAS COMPLETOS PARA LA APP
 
 VERSION 1.43.1 — CORRECCIÓN DE ARRANQUE
 - Protección para que un error al cargar el catálogo de 200 temas no detenga el inicio de la app ni el botón Configuración.
+
+
+VERSION 1.43.3 — CONTROL DE MATERIAL ACRÍLICO
+Se agrega control de transparencia acrílica para los cajones/tarjetas de la interfaz, con porcentaje visible y ajuste en tiempo real. Se conserva la información local.

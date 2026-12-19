@@ -713,7 +713,15 @@ function applySettings(){
   $("shade").style.background=`rgba(2,5,16,${s.shade/100})`;
   $("backdrop").style.filter=`blur(${s.blur}px)`;
   $("backdrop").style.backgroundImage=s.bg ? `url("${s.bg}")` : "radial-gradient(circle at 20% 10%,#17285c,#050814 55%,#12051f)";
-  document.documentElement.style.setProperty("--drawer-alpha",String(Math.min(.92,Math.max(.25,s.transparency/100))));
+  document.documentElement.style.setProperty("--drawer-alpha",String(Math.min(.90,Math.max(.10,s.transparency/100))));
+  const acrylicFill=1-Math.min(.90,Math.max(.10,s.transparency/100));
+  document.documentElement.style.setProperty("--acrylic-fill",String(acrylicFill));
+  document.documentElement.style.setProperty("--acrylic-white",String((acrylicFill*.34).toFixed(3)));
+  document.documentElement.style.setProperty("--acrylic-mid",String((acrylicFill*.82).toFixed(3)));
+  document.documentElement.style.setProperty("--acrylic-dark",String((acrylicFill*.92).toFixed(3)));
+  document.documentElement.style.setProperty("--acrylic-accent",String((acrylicFill*.18).toFixed(3)));
+  const acrylicRange=$("transRange");
+  if(acrylicRange) acrylicRange.style.setProperty("--range-progress",(((Number(s.transparency)-10)/80)*100)+"%");
   applyAccentSettings();
 }
 
