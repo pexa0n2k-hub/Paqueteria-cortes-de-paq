@@ -5,3 +5,7 @@ CORTEPAQUETES v1.40.4 - INSTALACIÓN DESDE ANDROID
 4) Haz commit a main.
 5) Abre la PWA con ?v=1.40.4.
 No borres almacenamiento del navegador: ahí están tus cortes y evidencias.
+
+
+VERSION 1.43.2 — CORRECCIÓN DEL CATÁLOGO DE TEMAS
+El buscador se coloca al inicio del selector y los 200 temas adicionales se agregan debajo de él. El selector conserva desplazamiento vertical y el buscador filtra los 200 temas. No borres los datos de Chrome.

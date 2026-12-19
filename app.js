@@ -360,47 +360,73 @@ const EXTRA_THEME_META={"theme200_001": {"color": "#72F4FF", "radius": 28, "kind
 function buildExtendedThemes(){
   const picker=document.getElementById("themePicker");
   if(!picker || picker.dataset.extra200==="ready") return;
-  picker.dataset.extra200="ready";
   const search=document.createElement("input");
-  search.type="search";search.className="extraThemeSearch";search.placeholder="Buscar entre 200 temas…";search.setAttribute("aria-label","Buscar tema");
-  search.style.cssText="width:100%;padding:12px 14px;margin:10px 0;border-radius:16px;background:rgba(8,12,24,.82);color:inherit;border:1px solid rgba(255,255,255,.18);";
-  picker.appendChild(search);
+  search.type="search";
+  search.className="extraThemeSearch";
+  search.placeholder="Buscar entre 200 temas…";
+  search.setAttribute("aria-label","Buscar tema entre los 200 temas adicionales");
+  search.autocomplete="off";
+  search.style.cssText="width:100%;box-sizing:border-box;padding:12px 14px;margin:4px 0 10px;border-radius:16px;background:rgba(8,12,24,.92);color:inherit;border:1px solid rgba(255,255,255,.28);grid-column:1/-1;position:sticky;top:0;z-index:5;";
+
   const style=document.createElement("style");
   style.id="extra200ThemeStyles";
   style.textContent=Object.entries(EXTRA_THEME_META).map(([key,m])=>{
     const rgb=m.color.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16)).join(",");
-    const radius=m.radius+"px";
-    const accent=m.color;
+    let radius=m.radius+"px";
     let cardBg="linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.045))";
     let border="rgba("+rgb+",.42)";
     let shadow="0 16px 40px rgba(0,0,0,.32),0 0 22px rgba("+rgb+",.12)";
     if(m.kind==="matte"){cardBg="rgba(15,20,32,.94)";shadow="0 12px 30px rgba(0,0,0,.35)";}
     if(m.kind==="luxury"){cardBg="linear-gradient(145deg,rgba(20,20,25,.98),rgba(5,7,12,.94))";border="rgba("+rgb+",.65)";}
-    if(m.kind==="crystal"||m.kind==="prism"){cardBg="linear-gradient(135deg,rgba(255,255,255,.24),rgba("+rgb+",.08),rgba(255,255,255,.04))";}
-    if(m.kind==="pixel"){radius="6px";cardBg="linear-gradient(135deg,rgba("+rgb+",.16),rgba(8,10,20,.95))";}
-    if(m.kind==="hex"){radius="12px";}
-    if(m.kind==="bubble"){radius="36px";}
-    if(m.kind==="edge"){radius="10px";}
-    if(m.kind==="hud"){radius="4px";}
-    return `body[data-theme="${key}"]{--accent:${accent};--accent-rgb:${rgb};--accent-glow:rgba(${rgb},.34);--accent-soft:rgba(${rgb},.14)}body[data-theme="${key}"] .glass,body[data-theme="${key}"] .card,body[data-theme="${key}"] .panel,body[data-theme="${key}"] .themeOption{border-color:${border}!important;border-radius:${radius}!important;box-shadow:${shadow};background-image:${cardBg}}body[data-theme="${key}"] .primary,body[data-theme="${key}"] .neonBtn,body[data-theme="${key}"] .tab.active{border-color:${accent}!important;box-shadow:0 0 16px rgba(${rgb},.24)}`;
+    if(m.kind==="crystal"||m.kind==="prism") cardBg="linear-gradient(135deg,rgba(255,255,255,.24),rgba("+rgb+",.08),rgba(255,255,255,.04))";
+    if(m.kind==="pixel") radius="6px";
+    if(m.kind==="hex") radius="12px";
+    if(m.kind==="bubble") radius="36px";
+    if(m.kind==="edge") radius="10px";
+    if(m.kind==="hud") radius="4px";
+    return `body[data-theme="${key}"]{--accent:${m.color};--accent-rgb:${rgb};--accent-glow:rgba(${rgb},.34);--accent-soft:rgba(${rgb},.14)}body[data-theme="${key}"] .glass,body[data-theme="${key}"] .card,body[data-theme="${key}"] .panel,body[data-theme="${key}"] .themeOption{border-color:${border}!important;border-radius:${radius}!important;box-shadow:${shadow};background-image:${cardBg}}body[data-theme="${key}"] .primary,body[data-theme="${key}"] .neonBtn,body[data-theme="${key}"] .tab.active{border-color:${m.color}!important;box-shadow:0 0 16px rgba(${rgb},.24)}`;
   }).join("\n");
-  document.head.appendChild(style);
+  if(!document.getElementById("extra200ThemeStyles")) document.head.appendChild(style);
+
+  // El buscador va al principio del selector, no después de los 34 temas originales.
+  picker.prepend(search);
   const frag=document.createDocumentFragment();
   Object.entries(EXTRA_THEME_META).forEach(([key,m])=>{
+    const data=THEMES[key];
+    if(!data) return;
     const btn=document.createElement("button");
-    btn.type="button";btn.className="themeOption extraThemeOption";btn.dataset.theme=key;btn.setAttribute("role","radio");btn.setAttribute("aria-checked","false");
-    btn.innerHTML=`<span class="themePreview" style="background:linear-gradient(135deg,${m.color},#090d1b);border-radius:${m.radius}px"><i></i><b></b><em></em></span><span><strong>${THEMES[key].label}</strong><small>Nuevo tema · App + compartir</small></span><span class="themeCheck">✓</span>`;
+    btn.type="button";
+    btn.className="themeOption extraThemeOption";
+    btn.dataset.theme=key;
+    btn.setAttribute("role","radio");
+    btn.setAttribute("aria-checked","false");
+    const preview=document.createElement("span");
+    preview.className="themePreview";
+    preview.style.cssText=`background:linear-gradient(135deg,${m.color},#090d1b);border-radius:${m.radius}px`;
+    preview.innerHTML="<i></i><b></b><em></em>";
+    const info=document.createElement("span");
+    const title=document.createElement("strong");
+    title.textContent=data.label;
+    const desc=document.createElement("small");
+    desc.textContent="Nuevo tema · App + compartir";
+    info.append(title,desc);
+    const check=document.createElement("span");
+    check.className="themeCheck";
+    check.textContent="✓";
+    btn.append(preview,info,check);
     frag.appendChild(btn);
   });
   picker.appendChild(frag);
-  search.addEventListener("input",()=>{
-    const q=search.value.trim().toLowerCase();
+  const updateFilter=()=>{
+    const q=search.value.trim().toLocaleLowerCase();
     picker.querySelectorAll(".extraThemeOption").forEach(btn=>{
-      btn.hidden=!!q && !btn.textContent.toLowerCase().includes(q);
+      btn.hidden=!!q && !btn.textContent.toLocaleLowerCase().includes(q);
     });
-  });
+  };
+  search.addEventListener("input",updateFilter);
+  picker.dataset.extra200="ready";
+  picker.dataset.extra200Count=String(picker.querySelectorAll(".extraThemeOption").length);
 }
-
 function normalizeTheme(value){return THEMES[value]?value:"glass";}
 function getTheme(){
   let theme=state?.settings?.theme||"glass";
